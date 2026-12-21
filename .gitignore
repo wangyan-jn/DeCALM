@@ -1,0 +1,8 @@
+/checkpoints/*.pt
+/runs*/
+/.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+MUJOCO_LOG.TXT

@@ -1,0 +1,9 @@
+-r requirements.txt
+torch==2.1.2+cu121
+torchvision==0.16.2+cu121
+numpy==1.26.3
+gymnasium==1.1.1
+mujoco==3.11.0
+dm-control==1.0.44
+ogbench==1.2.1
+Pillow==12.3.0
