@@ -3,7 +3,7 @@
 **Accepted at ICLR 2027** · [Empowering World Models with Deconfounded Dynamics via Multi-Level Causal Alignment](https://openreview.net/forum?id=iDaJ5AwN6z)  
 Yan Wang, Lei Meng, Fangzheng Yuan, Xinjie Wang, Zijun Wang, Zhuang Qi, Xiangxu Meng
 
-## Checkpoint results
+## Results
 
 | Task | Seed 42 | Seed 123 | Seed 3407 | Success | Checkpoint |
 | --- | ---: | ---: | ---: | ---: | --- |
