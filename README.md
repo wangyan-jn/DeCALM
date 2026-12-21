@@ -9,7 +9,7 @@ Yan Wang, Lei Meng, Fangzheng Yuan, Xinjie Wang, Zijun Wang, Zhuang Qi, Xiangxu 
 | --- | ---: | ---: | ---: | ---: | --- |
 | OGBench Cube | 43/50 | 48/50 | 42/50 | **88.67%** | [cube.pt](https://github.com/wangyan-jn/DeCALM/releases/download/v1.0/cube.pt) |
 | Meta-World Drawer Open | 35/64 | 31/64 | 34/64 | **52.08%** | [drawer.pt](https://github.com/wangyan-jn/DeCALM/releases/download/v1.0/drawer.pt) |
-| Meta-World Faucet Open | 45/64 | 52/64 | 35/64 | **68.75%** | [faucet_no_bd.pt](https://github.com/wangyan-jn/DeCALM/releases/download/v1.0/faucet_no_bd.pt) |
+| Meta-World Faucet Open | 45/64 | 52/64 | 35/64 | **68.75%** | [faucet.pt](https://github.com/wangyan-jn/DeCALM/releases/download/v1.0/faucet.pt) |
 
 ## Run
 

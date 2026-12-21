@@ -2,7 +2,8 @@
   "release": {
     "cube": {
       "checkpoint": "15f68ff8898f2c26504893cd6e02c4f8abf2754eae9be660d62b37d24592be01",
-      "protocol_sha256": "d78876dd349960b66337499d847fd86d0f38e0b56b55ab837d5bdabec0f6c9b8",
+      "protocol_sha256": "ec2ad1fb87bb794a80ae13f76439697e6bb4b86cbc4b603d9557158204ed0a3b",
+      "v1_0_protocol_sha256": "d78876dd349960b66337499d847fd86d0f38e0b56b55ab837d5bdabec0f6c9b8",
       "environment": {
         "python": "3.10.20",
         "gpu": "NVIDIA L40S",
@@ -56,7 +57,8 @@
     },
     "drawer": {
       "checkpoint": "7d43460a3420def809b4218901a4e9c0afdbe71bc8979f4013fb827dd636081b",
-      "protocol_sha256": "33c06e32694d527f52c741d31de4be41f7f3c37f183af1955500cf367fcd7509",
+      "protocol_sha256": "d82534ca2108b9ab72b412367fca316a7832066d11a6a5ce5b8172f30061b5d2",
+      "v1_0_protocol_sha256": "33c06e32694d527f52c741d31de4be41f7f3c37f183af1955500cf367fcd7509",
       "environment": {
         "python": "3.10.20",
         "gpu": "NVIDIA L40S",
@@ -109,7 +111,8 @@
     },
     "faucet": {
       "checkpoint": "559c2c7a75073e1ed7a2f3147f6ed55bac58ab1be1348949f034f6037f741bd2",
-      "protocol_sha256": "5744415003a7d15115ff1856bd859c9f211b3e2958e0ed90aaf071994bc5f114",
+      "protocol_sha256": "6e3261205cd5628992a0c0f3c96e10c211582d036c3b2762d977e410242d7391",
+      "v1_0_protocol_sha256": "5744415003a7d15115ff1856bd859c9f211b3e2958e0ed90aaf071994bc5f114",
       "environment": {
         "python": "3.10.20",
         "gpu": "NVIDIA L40S",

@@ -80,7 +80,7 @@ def main():
     for task in ([args.dataset] if args.dataset else ('cube', 'drawer', 'faucet')):
         inspect(task)
         if args.weights:
-            name = 'faucet_no_bd.pt' if task == 'faucet' else f'{task}.pt'
+            name = f'{task}.pt'
             if digest(w / name) != expected[name]:
                 raise ValueError(f'Invalid checkpoint {name}')
             print(f'{name} verified.')

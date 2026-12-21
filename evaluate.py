@@ -58,10 +58,9 @@ def main():
     if not 0 <= args.shard < args.shards:
         parser.error('Require 0 <= shard < shards.')
     task = args.dataset
-    weight = 'faucet_no_bd' if task == 'faucet' else task
-    checkpoint = ROOT / 'checkpoints' / (weight + '.pt')
+    checkpoint = ROOT / 'checkpoints' / f'{task}.pt'
     if not checkpoint.is_file():
-        parser.error(f'Place {weight}.pt in checkpoints/ before running.')
+        parser.error(f'Place {checkpoint.name} in checkpoints/ before running.')
     if task == 'faucet':
         print('Faucet uses the archived variant without backdoor adjustment.', flush=True)
 
@@ -86,7 +85,7 @@ def main():
     data = ROOT / 'data' / task
     dataset = Dataset(data)
     cfg = settings(task)
-    cfg['weights'] = weight
+    cfg['weights'] = task
     cfg['group_size'] = 50 if task == 'cube' else 8
     cfg['schedule'] = {'drawer': 'independent policies', 'cube': 'grouped slot draws',
                        'faucet': 'joint policy'}[task]

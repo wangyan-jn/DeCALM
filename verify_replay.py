@@ -125,7 +125,8 @@ def main():
                 metadata = json.loads((args.first / task / f'run-{run}.json').read_text())
                 if metadata['checkpoint'] != ref['checkpoint']:
                     failed.append(f'{task} {run[:8]}: checkpoint hash differs')
-                if protocol_hash(metadata) != ref['protocol_sha256']:
+                # Also accept the original v1.0 runner from before the checkpoint rename.
+                if protocol_hash(metadata) not in (ref['protocol_sha256'], ref['v1_0_protocol_sha256']):
                     failed.append(f'{task} {run[:8]}: inputs, code or configuration differ')
                 if any(metadata[k] != v for k, v in ref['environment'].items()):
                     print(f"{task} {run[:8]}: setup differs from reference. "
