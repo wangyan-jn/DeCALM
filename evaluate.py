@@ -61,8 +61,6 @@ def main():
     checkpoint = ROOT / 'checkpoints' / f'{task}.pt'
     if not checkpoint.is_file():
         parser.error(f'Place {checkpoint.name} in checkpoints/ before running.')
-    if task == 'faucet':
-        print('Faucet uses the archived variant without backdoor adjustment.', flush=True)
 
     os.environ.setdefault('MUJOCO_GL', 'egl')
     os.environ['CUBLAS_WORKSPACE_CONFIG'] = ':4096:8'
@@ -108,7 +106,7 @@ def main():
     run = hashlib.sha256(info.encode()).hexdigest()
     (out / f'run-{run}.json').write_text(info)
     model = load_model(checkpoint).cuda().eval().requires_grad_(False)
-    if model.task != task or (model.background_adjustment is None) != (task == 'faucet'):
+    if model.task != task or model.background_adjustment is None:
         raise ValueError('Incorrect checkpoint variant or task.')
 
     total = successes = 0
