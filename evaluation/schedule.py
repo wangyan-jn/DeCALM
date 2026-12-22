@@ -21,8 +21,7 @@ def drawer_group(model, data, cfg, dataset, trials, indices, master, np, torch):
     """Keep one independent policy per environment, scheduling active cases in order."""
     from evaluation.tasks import rollout
     rng = torch.Generator(device='cuda').manual_seed(master)
-    shard = indices[0] // cfg['group_size']
-    slot_seed = int(cfg['drawer_slots'][str(master)][shard])
+    slot_seed = master
     slots = torch.Generator(device='cuda').manual_seed(slot_seed)
     active = {}
     with ExitStack() as resources:
@@ -31,8 +30,12 @@ def drawer_group(model, data, cfg, dataset, trials, indices, master, np, torch):
                 if i not in active:
                     ep, start = (trials[i][k] for k in ('episode_idx', 'start_step'))
                     initial, target = dataset.pair(ep, start, cfg['goal_offset'])
-                    streams = seed_case(master, data.name, ep, start, np, torch)
-                    streams['slots'] = slot_seed
+                    # Drawer uses the same evaluation seed for every inference generator.
+                    random.seed(master)
+                    np.random.seed(master)
+                    torch.manual_seed(master)
+                    streams = dict(python=master, numpy=master, cpu=master, env=master,
+                                   slots=master, planner=master)
                     fixed = {k: int(np.asarray(v).item()) for k, v in initial.items()
                              if k == 'seed' or k.endswith('_seed')}
                     record = dict(task=data.name, master_seed=master, case=i, episode=ep,

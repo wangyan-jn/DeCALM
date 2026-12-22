@@ -90,7 +90,7 @@ def main():
     cfg['schedule'] = {'drawer': 'independent policies', 'cube': 'grouped slot draws',
                        'faucet': 'joint policy'}[task]
     if task == 'drawer':
-        cfg['drawer_slots'] = json.loads((ROOT / 'evaluation/drawer_slots.json').read_text())
+        cfg['seed_rule'] = 'master for all inference streams per group, fixed dataset scenes'
     work = []
     for master in SEEDS if args.seed is None else [args.seed]:
         trials = cases(data, master)
